@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One SOL Finder — Satu SOL Bisa Beli Apa?</title>
+<meta name="description" content="Masukkan jumlah SOL, lihat token long-tail Solana yang bisa dibeli: unit, harga, likuiditas, dan flag risiko. Data CoinGecko. Bukan saran finansial.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="disclaimer top" role="note" data-i18n="disclaimer">Data saja, bukan saran finansial. Bukan ajakan beli/jual. Token long-tail sangat berisiko dan bisa turun ke nol.</div>
+
+<header class="hero">
+  <div class="hero-row">
+    <div>
+      <h1>One SOL Finder</h1>
+      <p class="tagline" data-i18n="tagline">Satu SOL bisa beli apa? Masukkan jumlah SOL-mu, lihat token long-tail Solana yang terjangkau — lengkap dengan harga, likuiditas, dan flag risikonya.</p>
+    </div>
+    <button id="langToggle" class="lang" type="button" aria-label="Switch language">EN</button>
+  </div>
+
+  <div class="controls card">
+    <label class="sol-input">
+      <span data-i18n="amountLabel">Jumlah SOL</span>
+      <input id="solAmount" type="number" min="0" step="0.1" value="1" inputmode="decimal">
+    </label>
+    <div class="quick" role="group" aria-label="Quick amounts">
+      <button type="button" data-amount="0.5">0,5</button>
+      <button type="button" data-amount="1">1</button>
+      <button type="button" data-amount="5">5</button>
+      <button type="button" data-amount="10">10</button>
+    </div>
+    <div class="sol-price">
+      <span data-i18n="solPriceLabel">Harga SOL</span>
+      <strong id="solPrice">—</strong>
+      <span id="solValue" class="muted"></span>
+    </div>
+  </div>
+
+  <p id="dataStatus" class="status" role="status"></p>
+
+  <nav class="modes" role="tablist" aria-label="Mode">
+    <button type="button" role="tab" data-mode="trending" class="active" data-i18n="modeTrending">Trending hari ini</button>
+    <button type="button" role="tab" data-mode="new24h" data-i18n="modeNew">Baru lahir 24 jam</button>
+    <button type="button" role="tab" data-mode="liquid" data-i18n="modeLiquid">Paling likuid</button>
+  </nav>
+  <p class="muted small" data-i18n="liquidNote">Mode “Paling likuid” mengurutkan token dari daftar trending + baru lahir berdasarkan likuiditas pool terbesar.</p>
+</header>
+
+<main>
+  <section id="compareSection" class="compare card" hidden>
+    <h2 data-i18n="compareTitle">Bandingkan (maks. 3 token)</h2>
+    <div class="table-wrap"><table id="compareTable"></table></div>
+    <button id="clearCompare" type="button" class="ghost" data-i18n="clearCompare">Bersihkan pilihan</button>
+  </section>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="muted" hidden data-i18n="empty">Tidak ada data untuk mode ini.</p>
+</main>
+
+<footer>
+  <p class="disclaimer bottom" data-i18n="disclaimer">Data saja, bukan saran finansial. Bukan ajakan beli/jual. Token long-tail sangat berisiko dan bisa turun ke nol.</p>
+  <p><span data-i18n="attribution">Data pasar oleh</span> <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · <span data-i18n="noWallet">Tanpa connect wallet, tanpa transaksi — hanya baca data dan hitung.</span></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
